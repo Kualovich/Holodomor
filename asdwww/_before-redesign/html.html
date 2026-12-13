@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1c2024" />
+    <meta name="description" content="An interactive study of the Holodomor in Soviet Ukraine, with a historical regional map and a developing source record." />
+    <title>Holodomor | An interactive study</title>
+    <link rel="icon" type="image/png" href="assets/holodomor-mark-new.png" />
+    <link rel="preload" href="assets/Background%20cover%20Website.jpeg" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="content.js" defer></script>
+    <script src="map-geometry.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-ua="Перейти до вмісту">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#top" aria-label="Holodomor, back to top" data-ua-label="Голодомор, на початок"><img src="assets/holodomor-mark-new.png" alt="" /></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+          <span class="menu-label" data-ua="Меню">Menu</span>
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-ua-label="Головна навігація">
+          <a href="#overview" data-ua="Огляд">Overview</a>
+          <a href="#timeline" data-ua="Хронологія">Timeline</a>
+          <a href="#map" data-ua="Мапа">Map</a>
+          <a href="#stories" data-ua="Історії">Stories</a>
+          <a href="#epigenetics" data-ua="Епігенетика">Epigenetics</a>
+          <a href="#sources" data-ua="Джерела">Sources</a>
+        </nav>
+        <div class="language-switch" role="group" aria-label="Choose language" data-ua-label="Оберіть мову">
+          <button class="language-option is-active" type="button" data-language="en" aria-pressed="true">EN</button>
+          <button class="language-option" type="button" data-language="ua" aria-pressed="false">UA</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <img class="hero-image" src="assets/Background%20cover%20Website.jpeg" alt="" width="2397" height="1348" fetchpriority="high" />
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="hero-context" data-ua="Україна, 1932–1933">Ukraine, 1932 to 1933</p>
+            <h1 id="hero-title" data-ua="Голодомор">Holodomor</h1>
+            <p class="hero-lede" data-ua="Історія голоду, державної влади та життів, що залишилися в архівах.">A history of famine, state power, and the lives that remain in the record.</p>
+            <div class="hero-actions">
+              <a class="button button-light" href="#map"><span data-ua="Дослідити мапу">Explore the map</span><span aria-hidden="true">↗</span></a>
+              <a class="button-link" href="#overview"><span data-ua="Читати дослідження">Read the study</span><span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <div class="hero-bottom">
+            <p data-ua="Досліджуйте свідчення крізь час і простір.">Explore the record through time and place.</p>
+            <span class="hero-image-credit" data-ua="Ілюстративний краєвид, створений для цього проєкту">Illustrative landscape, created for this project</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview-section" id="overview" aria-labelledby="overview-title">
+        <div class="section-inner">
+          <div class="section-intro reveal">
+            <p class="section-name" data-ua="Огляд">Overview</p>
+            <h2 id="overview-title" data-ua="Історія стає зрозумілішою, коли ми дивимося на місця.">The history becomes clearer when we look at the places.</h2>
+          </div>
+          <div class="overview-grid reveal">
+            <p class="overview-lead" data-ua="Голодомор був голодом у радянській Україні в 1932–1933 роках. Його історія збереглася в документах державної політики, місцевих записах і свідченнях. Це дослідження поєднує ці джерела в одному просторі.">The Holodomor was a famine in Soviet Ukraine during 1932 and 1933. Its history lives in policy documents, local records, and testimony. This study brings those forms of evidence into one navigable space.</p>
+            <div class="overview-aside">
+              <p data-ua="Мапа нижче показує адміністративний поділ станом на 25 жовтня 1932 року. Регіональні описи ще розробляються; там, де потрібні джерела, вони позначені як чернетки.">The map below follows the administrative divisions recorded on 25 October 1932. The regional narratives are being developed and are marked as draft material wherever the evidence still needs citation.</p>
+              <a class="inline-link" href="#map"><span data-ua="Переглянути історичну мапу">See the historical map</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-inner">
+          <div class="section-intro reveal">
+            <p class="section-name" data-ua="Хронологія">Timeline</p>
+            <h2 id="timeline-title" data-ua="Пройдіть крізь роки.">Follow the years.</h2>
+            <p class="section-description" data-ua="Оберіть рік, щоб прочитати робочий опис. Згодом текст буде доповнений дослідженнями з посиланнями на джерела.">Select a year to read its working account. The text will be replaced with cited research.</p>
+          </div>
+          <div class="timeline-layout reveal">
+            <div class="timeline-tabs" id="timeline-tabs" role="tablist" aria-label="Historical timeline" data-ua-label="Історична хронологія"></div>
+            <article class="timeline-detail" id="timeline-detail" role="tabpanel" tabindex="0" aria-live="polite">
+              <p class="detail-eyebrow" data-ua="Робоча хронологія">Working chronology</p>
+              <p class="timeline-detail-year" id="timeline-year">1932</p>
+              <h3 id="timeline-heading">The crisis deepens</h3>
+              <p id="timeline-description">The account for this year is being prepared with archival references.</p>
+              <span class="draft-marker" data-ua="Чернетка очікує перевірки джерел">Draft text awaiting source review</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section map-section" id="map" aria-labelledby="map-title">
+        <div class="section-inner map-inner">
+          <div class="section-intro reveal">
+            <p class="section-name" data-ua="Історична мапа">Historical map</p>
+            <h2 id="map-title" data-ua="Дослідіть Україну 1932 року.">Explore Ukraine in 1932.</h2>
+            <p class="section-description" data-ua="Оберіть регіон, щоб переглянути його місце в адміністративному поділі. Межі відтворені за мапою Harvard MAPA станом на 25 жовтня 1932 року.">Select an area to see its place in the administrative record. The boundaries are based on Harvard MAPA's reconstruction of 25 October 1932.</p>
+          </div>
+          <div class="map-workspace reveal">
+            <div class="map-canvas">
+              <div class="map-canvas-header"><span data-ua="Українська РСР, 25 жовтня 1932 року">Ukrainian SSR, 25 October 1932</span><span class="map-canvas-hint" data-ua="Оберіть регіон">Select a region</span></div>
+              <svg id="historical-map" class="historical-map" role="group" aria-labelledby="historical-map-title historical-map-description">
+                <title id="historical-map-title" data-ua="Адміністративна мапа радянської України 1932 року">Administrative map of Soviet Ukraine in 1932</title>
+                <desc id="historical-map-description" data-ua="Оберіть область або Молдавську автономну республіку, щоб відкрити робочий опис регіону.">Select an oblast or the Moldavian autonomous republic to open its draft regional note.</desc>
+              </svg>
+              <div class="map-canvas-footer"><span data-ua="Сім областей і Молдавська АМСРР">Seven oblasts and the Moldavian ASSR</span><span data-ua="Крим і пізніші західні території не входять до цієї мапи 1932 року">Crimea and later western additions are outside this 1932 frame</span></div>
+            </div>
+            <aside class="map-detail" aria-label="Selected map area" data-ua-label="Обраний регіон на мапі">
+              <div class="map-detail-content" id="map-detail-content" aria-live="polite" aria-atomic="true">
+                <p class="detail-eyebrow" data-ua="Обраний регіон">Selected area</p>
+                <h3 id="region-name">Kyiv</h3>
+                <p id="region-type" class="region-type">Oblast</p>
+                <p id="region-note" class="region-note">A draft regional note will appear here.</p>
+              </div>
+              <div class="map-controls">
+                <p data-ua="Оберіть інший регіон">Choose another area</p>
+                <div class="region-buttons" id="region-buttons" role="group" aria-label="Choose an area" data-ua-label="Оберіть регіон"></div>
+              </div>
+            </aside>
+          </div>
+          <p class="map-attribution"><span data-ua="Межі мапи:">Map boundaries:</span> <a href="https://www.gis.huri.harvard.edu/media-gallery/detail/1382388/1085905" target="_blank" rel="noopener noreferrer">Harvard MAPA</a><span data-ua=", за історичною адміністративною мапою від 25 жовтня 1932 року. Регіональні описи є дослідницькими чернетками.">, using a historical administrative map dated 25 October 1932. Regional notes are draft research prompts.</span></p>
+        </div>
+      </section>
+
+      <section class="section stories-section" id="stories" aria-labelledby="stories-title">
+        <div class="section-inner">
+          <div class="section-intro reveal">
+            <p class="section-name" data-ua="Усні свідчення">Oral histories</p>
+            <h2 id="stories-title" data-ua="Історії з життя.">Stories from life.</h2>
+            <p class="section-description" data-ua="Добірка свідчень із зазначенням людей, місць, дат і джерел.">A space for sourced testimony that keeps each person, place, date, and source connected to their words.</p>
+          </div>
+          <div class="story-browser reveal">
+            <article class="story-card" aria-live="polite" aria-atomic="true">
+              <div class="story-card-heading"><p class="detail-eyebrow" id="story-slot">Story 01</p><p class="story-position" id="story-position" aria-live="polite">01 / 10</p></div>
+              <h3 id="story-heading">Story title</h3>
+              <blockquote id="story-excerpt">Sourced oral accounts will appear here as they are added to the collection.</blockquote>
+              <div class="story-nav-row">
+                <button class="story-arrow" id="story-previous" type="button" aria-label="Previous story" data-ua-label="Попередня історія">←</button>
+                <span class="story-nav-hint" data-ua="Переглядайте історії">Browse the stories</span>
+                <button class="story-arrow" id="story-next" type="button" aria-label="Next story" data-ua-label="Наступна історія">→</button>
+              </div>
+            </article>
+            <aside class="story-details" aria-label="Story details" data-ua-label="Деталі історії">
+              <p class="detail-eyebrow" data-ua="Про цю людину">About this person</p>
+              <dl class="story-metadata">
+                <div><dt data-ua="Людина">Person</dt><dd id="story-person">—</dd></div>
+                <div><dt data-ua="Вік">Age</dt><dd id="story-age">—</dd></div>
+                <div><dt data-ua="Звідки">From</dt><dd id="story-origin">—</dd></div>
+                <div><dt data-ua="Записано">Written</dt><dd id="story-date">—</dd></div>
+                <div><dt data-ua="Джерело">Source</dt><dd id="story-source">—</dd></div>
+              </dl>
+              <a id="story-source-link" class="inline-link story-source" href="#stories" hidden><span data-ua="Відкрити джерело">Open source</span> ↗</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section epigenetics-section" id="epigenetics" aria-labelledby="epigenetics-title">
+        <div class="section-inner">
+          <div class="section-intro reveal">
+            <p class="section-name" data-ua="Біологія та історія">Biology and history</p>
+            <h2 id="epigenetics-title" data-ua="Епігенетика впродовж життя.">Epigenetics across a lifetime.</h2>
+            <p class="section-description" data-ua="Дізнайтеся, як життєвий досвід може бути пов’язаний з активністю генів і що дослідники можуть сказати про наступні покоління.">Explore how experiences can relate to gene activity, and what researchers can and cannot conclude about later generations.</p>
+          </div>
+          <div class="epigenetics-layout reveal">
+            <div class="epigenetics-tabs" id="epigenetics-tabs" role="tablist" aria-label="Epigenetics topics" data-ua-label="Теми епігенетики"></div>
+            <article class="epigenetics-panel" id="epigenetics-panel" role="tabpanel" tabindex="0" aria-live="polite">
+              <p class="detail-eyebrow" data-ua="Обережний вступ">A careful introduction</p>
+              <h3 id="epigenetics-heading">What epigenetics describes</h3>
+              <div id="epigenetics-copy"></div>
+              <div class="epigenetics-sources" id="epigenetics-sources" aria-label="Research sources" data-ua-label="Наукові джерела"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section sources-section" id="sources" aria-labelledby="sources-title">
+        <div class="section-inner sources-inner">
+          <div class="section-intro reveal">
+            <p class="section-name" data-ua="Джерела та метод">Sources and method</p>
+            <h2 id="sources-title" data-ua="Спершу — свідчення.">Evidence first.</h2>
+          </div>
+          <div class="sources-grid reveal">
+            <div class="sources-copy">
+              <p data-ua="Мапу створено на основі історичних даних про кордони. Загальний виклад залишається дослідницькою чернеткою: регіональні оцінки смертності, свідчення й цитати тут не подано як остаточні висновки.">The map is drawn from historical boundary data. The wider account remains a research draft: no regional death toll, testimony, or quotation is presented here as a final finding.</p>
+              <p data-ua="Наступний етап дослідження — додати посилання до кожного запису хронології та регіонального опису й пояснити розбіжності між оцінками.">The next research pass will attach citations to each timeline entry and regional account, then explain where estimates differ.</p>
+            </div>
+            <div class="source-links">
+              <a href="https://www.gis.huri.harvard.edu/media-gallery/detail/1382388/1085905" target="_blank" rel="noopener noreferrer"><span>Harvard MAPA</span><span data-ua="Реконструкція історичних кордонів ↗">Historical boundary reconstruction ↗</span></a>
+              <a href="https://resource.history.org.ua/item/0013641" target="_blank" rel="noopener noreferrer"><span data-ua="Інститут історії України">Institute of History of Ukraine</span><span data-ua="Каталог оригінальної адміністративної мапи ↗">Original administrative map catalogue ↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-inner footer-inner">
+        <a class="wordmark" href="#top" aria-label="Holodomor, back to top" data-ua-label="Голодомор, на початок"><img src="assets/holodomor-mark-new.png" alt="" /></a>
+        <p data-ua="Дослідження в процесі розробки.">A developing academic study.</p>
+        <a href="#top" data-ua="На початок ↑">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

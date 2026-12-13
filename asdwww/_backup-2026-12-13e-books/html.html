@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="An interactive study of the Holodomor in Soviet Ukraine, with a historical regional map and a developing source record." />
+    <title>Holodomor | An interactive study</title>
+    <link rel="icon" type="image/png" href="assets/holodomor-mark-new.png" />
+    <link rel="preload" href="assets/holodomor-1933-peasants-on-the-road-wienerberger.jpg" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="content.js" defer></script>
+    <script src="map-geometry.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-ua="Перейти до вмісту">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="#top" aria-label="Holodomor, back to top" data-ua-label="Голодомор, на початок"><img src="assets/holodomor-mark-new.png" alt="" /></a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+          <span class="menu-label" data-ua="Меню">Menu</span>
+          <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-ua-label="Головна навігація">
+          <a href="#overview"><span class="nav-index" aria-hidden="true">I</span><span data-ua="Огляд">Overview</span></a>
+          <a href="#timeline"><span class="nav-index" aria-hidden="true">II</span><span data-ua="Хронологія">Timeline</span></a>
+          <a href="#map"><span class="nav-index" aria-hidden="true">III</span><span data-ua="Мапа">Map</span></a>
+          <a href="#stories"><span class="nav-index" aria-hidden="true">IV</span><span data-ua="Історії">Stories</span></a>
+          <a href="#epigenetics"><span class="nav-index" aria-hidden="true">V</span><span data-ua="Епігенетика">Epigenetics</span></a>
+          <a href="#sources"><span class="nav-index" aria-hidden="true">VI</span><span data-ua="Джерела">Sources</span></a>
+        </nav>
+        <div class="language-switch" role="group" aria-label="Choose language" data-ua-label="Оберіть мову">
+          <button class="language-option is-active" type="button" data-language="en" aria-pressed="true">EN</button>
+          <span class="language-divider" aria-hidden="true">/</span>
+          <button class="language-option" type="button" data-language="ua" aria-pressed="false">UA</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- Title page, set like the opening spread of an exhibition catalogue. -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-running" aria-hidden="true">
+            <span data-ua="Інтерактивне дослідження">An interactive study</span>
+            <span class="hero-running-rule"></span>
+            <span data-ua="Українська РСР">Ukrainian SSR</span>
+          </div>
+          <div class="hero-title-block">
+            <p class="hero-context" data-ua="Україна, 1932–1933">Ukraine, 1932 to 1933</p>
+            <h1 id="hero-title" data-ua="Голодомор">Holodomor</h1>
+          </div>
+          <div class="hero-standfirst">
+            <p class="hero-lede" data-ua="Історія голоду, державної влади та життів, що залишилися в архівах.">A history of famine, state power, and the lives that remain in the record.</p>
+            <div class="hero-actions">
+              <a class="button" href="#map"><span data-ua="Дослідити мапу">Explore the map</span><span class="button-mark" aria-hidden="true">→</span></a>
+              <a class="button-link" href="#overview"><span data-ua="Читати дослідження">Read the study</span><span class="button-mark" aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-plate">
+          <img class="hero-image" src="assets/holodomor-1933-peasants-on-the-road-wienerberger.jpg" alt="Black-and-white photograph of peasant women and men walking away along a dirt road beside a field, carrying bundles, 1933." width="1295" height="815" fetchpriority="high" />
+          <figcaption class="hero-bottom">
+            <span class="plate-number" aria-hidden="true">Pl. I</span>
+            <span class="hero-image-credit"><span class="hero-image-title" data-ua="Голод жене селян із сіл. Українська РСР, 1933 р.">Hunger drives the peasants from their villages. Ukrainian SSR, 1933.</span> <span data-ua="Фото: Олександр Вінербергер, уперше опубліковано у Відні 1935 року. Суспільне надбання, через">Photograph by Alexander Wienerberger, first published in Vienna in 1935. Public domain, via</span> <a href="https://commons.wikimedia.org/wiki/File:Abb._10._Der_Hunger_treibt_die_Bauern_auf_der_Wanderung.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a></span>
+            <span class="hero-bottom-note" data-ua="Досліджуйте свідчення крізь час і простір.">Explore the record through time and place.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- I. Overview -->
+      <section class="section overview-section" id="overview" aria-labelledby="overview-title">
+        <div class="section-inner">
+          <div class="section-intro reveal">
+            <div class="section-marker" aria-hidden="true"><span class="section-numeral">I</span></div>
+            <div class="section-heading">
+              <p class="section-name" data-ua="Огляд">Overview</p>
+              <h2 id="overview-title" data-ua="Історія стає зрозумілішою, коли ми дивимося на місця.">The history becomes clearer when we look at the places.</h2>
+            </div>
+          </div>
+          <div class="overview-grid reveal">
+            <div class="overview-main">
+              <p class="overview-definition"><span class="overview-definition-term" data-ua="Голодомор — від українських слів «голод» і «мор» (винищення), означає:">Голодомор (Holodomor) – from the Ukrainian holod (hunger) and mor (extermination), meaning:</span> <span class="overview-definition-gloss" data-ua="«Смерть від голоду»">“Death by hunger”</span></p>
+              <p class="overview-lead" data-ua="Голодомор — це штучний голод у радянській Україні 1932–1933 років за правління Йосипа Сталіна. Мільйони українців загинули внаслідок примусової колективізації, надмірних хлібозаготівель і заборони селянам виїжджати на пошуки їжі. Демографи оцінюють прямі втрати приблизно в 3,9 мільйона осіб.">The Holodomor was a man-made famine in Soviet Ukraine in 1932–1933, under the rule of Joseph Stalin. Millions of Ukrainians died because of forced collectivisation, excessive grain confiscations and a ban on peasants leaving to look for food. Demographers estimate about 3.9 million excess deaths.</p>
+              <p class="inline-sources" data-ua="Джерела: Dictionary.com; Національний музей Голодомору-геноциду; Воловина та ін. (2016).">Sources: Dictionary.com; National Museum of the Holodomor-Genocide; Wolowyna et al. (2016).</p>
+            </div>
+            <div class="overview-aside">
+              <p class="aside-label" data-ua="Примітка до мапи">A note on the map</p>
+              <p data-ua="Мапа нижче показує адміністративний поділ станом на 25 жовтня 1932 року. Регіональні дані про втрати взято з одного рецензованого демографічного дослідження, тож області можна порівнювати між собою.">The map below follows the administrative divisions recorded on 25 October 1932. Its regional loss figures all come from one peer-reviewed demographic study, so the oblasts can be compared with each other.</p>
+              <a class="inline-link" href="#map"><span data-ua="Переглянути історичну мапу">See the historical map</span> <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div class="overview-why reveal">
+            <h3 data-ua="Навіщо радянський режим це зробив?">Why did the Soviet regime do it?</h3>
+            <p class="overview-why-intro" data-ua="Режим Сталіна прагнув швидко індустріалізувати Радянський Союз, повністю контролювати сільське господарство й зламати опір колективізації. В Україні ця політика супроводжувалася репресіями проти української культури та національної ідентичності.">Stalin’s regime aimed to industrialise the Soviet Union rapidly, take full control of farming and break resistance to collectivisation. In Ukraine these policies went together with repression of Ukrainian culture and national identity.</p>
+            <ol class="overview-why-list">
+              <li><span class="why-letter" aria-hidden="true">A</span><h4 data-ua="Швидка індустріалізація">Rapid industrialisation</h4><p data-ua="Зерно годувало міста та йшло на експорт, щоб оплачувати заводи. У 1932 році план хлібозаготівель для України підвищили на 44 відсотки, і селянам зерна вже не вистачало (Бібліотека Конгресу США).">Grain fed the cities and was exported to pay for factories. In 1932 Ukraine’s grain procurement quota was raised by 44 percent, leaving too little grain for the peasants (Library of Congress).</p></li>
+              <li><span class="why-letter" aria-hidden="true">B</span><h4 data-ua="Контроль над селянами">Control of farmers</h4><p data-ua="Багато українських селян чинили опір колективізації. Держава відбирала зерно за допомогою військ і таємної поліції та не випускала селян із сіл (Бібліотека Конгресу США).">Many Ukrainian farmers resisted collectivisation. The state used troops and the secret police to seize grain and stopped peasants leaving their villages (Library of Congress).</p></li>
+              <li><span class="why-letter" aria-hidden="true">C</span><h4 data-ua="Придушення національного руху">Crushing nationalism</h4><p data-ua="Сталін вважав, що опір українців хлібозаготівлям зумовлений і класовою ворожнечею, і націоналізмом (Українсько-єврейська зустріч). Українці становили 21 відсоток населення 1926 року, але, за оцінками, 30–45 відсотків із 10,8 мільйона жертв голоду в СРСР (Маркевич, Науменко і Цянь, 2021).">Stalin saw Ukrainian resistance to grain collection as driven by both class antagonism and nationalism (Ukrainian Jewish Encounter). Ukrainians were 21 percent of the 1926 Soviet population but an estimated 30–45 percent of the famine’s 10.8 million victims across the USSR (Markevich, Naumenko and Qian, 2021).</p></li>
+            </ol>
+            <div class="overview-distinction">
+              <p><span class="evidence-tag" data-ua="Встановлено">Established</span> <span data-ua="Задокументовано прагнення керівництва до індустріалізації та політичного контролю.">The leadership’s industrialisation goals and drive for political control are documented.</span></p>
+              <p><span class="evidence-tag evidence-tag-debated" data-ua="Дискусійно">Debated</span> <span data-ua="Масштаб і характер геноцидного наміру досі обговорюють історики й правники. Голод не можна зводити лише до економічного рішення.">The extent and nature of genocidal intent is still discussed by historians and legal scholars. The famine cannot be reduced to an economic decision.</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- II. Timeline -->
+      <section class="section timeline-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-inner">
+          <div class="section-intro reveal">
+            <div class="section-marker" aria-hidden="true"><span class="section-numeral">II</span></div>
+            <div class="section-heading">
+              <p class="section-name" data-ua="Хронологія">Timeline</p>
+              <h2 id="timeline-title" data-ua="Пройдіть крізь роки.">Follow the years.</h2>
+              <p class="section-description" data-ua="Оберіть рік, щоб прочитати опис. Повні посилання на джерела наведено в розділі VI.">Select a year to read its account. Full references are listed in section VI.</p>
+            </div>
+          </div>
+          <div class="timeline-layout reveal">
+            <div class="timeline-tabs" id="timeline-tabs" role="tablist" aria-label="Historical timeline" data-ua-label="Історична хронологія"></div>
+            <article class="timeline-detail" id="timeline-detail" role="tabpanel" tabindex="0" aria-live="polite">
+              <div class="timeline-detail-side">
+                <p class="detail-eyebrow" data-ua="Хронологія">Chronology</p>
+                <p class="timeline-detail-year" id="timeline-year">1932</p>
+              </div>
+              <div class="timeline-detail-body">
+                <h3 id="timeline-heading">The crisis deepens</h3>
+                <p id="timeline-description">The account for this year is being prepared with archival references.</p>
+                <span class="draft-marker" data-ua="Повні джерела — у розділі VI">Full sources in section VI</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- III. Historical map -->
+      <section class="section map-section" id="map" aria-labelledby="map-title">
+        <div class="section-inner map-inner">
+          <div class="section-intro reveal">
+            <div class="section-marker" aria-hidden="true"><span class="section-numeral">III</span></div>
+            <div class="section-heading">
+              <p class="section-name" data-ua="Історична мапа">Historical map</p>
+              <h2 id="map-title" data-ua="Дослідіть Україну 1932 року.">Explore Ukraine in 1932.</h2>
+              <p class="section-description" data-ua="Оберіть регіон, щоб переглянути його місце в адміністративному поділі. Межі відтворені за мапою Harvard MAPA станом на 25 жовтня 1932 року.">Select an area to see its place in the administrative record. The boundaries are based on Harvard MAPA's reconstruction of 25 October 1932.</p>
+            </div>
+          </div>
+          <div class="map-workspace reveal">
+            <div class="map-canvas">
+              <div class="map-canvas-header"><span data-ua="Українська РСР, 25 жовтня 1932 року">Ukrainian SSR, 25 October 1932</span><span class="map-canvas-hint" data-ua="Оберіть регіон">Select a region</span></div>
+              <svg id="historical-map" class="historical-map" role="group" aria-labelledby="historical-map-title historical-map-description">
+                <title id="historical-map-title" data-ua="Адміністративна мапа радянської України 1932 року">Administrative map of Soviet Ukraine in 1932</title>
+                <desc id="historical-map-description" data-ua="Оберіть область або Молдавську автономну республіку, щоб відкрити робочий опис регіону.">Select an oblast or the Moldavian autonomous republic to open its draft regional note.</desc>
+              </svg>
+              <div class="map-canvas-footer"><span data-ua="Сім областей і Молдавська АМСРР">Seven oblasts and the Moldavian ASSR</span><span data-ua="Крим і пізніші західні території не входять до цієї мапи 1932 року">Crimea and later western additions are outside this 1932 frame</span></div>
+            </div>
+            <aside class="map-detail" aria-label="Selected map area" data-ua-label="Обраний регіон на мапі">
+              <div class="map-detail-content" id="map-detail-content" aria-live="polite" aria-atomic="true">
+                <p class="detail-eyebrow" data-ua="Обраний регіон">Selected area</p>
+                <h3 id="region-name">Kyiv</h3>
+                <p id="region-type" class="region-type">Oblast</p>
+                <p id="region-note" class="region-note">Select a region to see its estimated famine losses.</p>
+              </div>
+              <div class="map-controls">
+                <p data-ua="Оберіть інший регіон">Choose another area</p>
+                <div class="region-buttons" id="region-buttons" role="group" aria-label="Choose an area" data-ua-label="Оберіть регіон"></div>
+              </div>
+            </aside>
+          </div>
+          <p class="map-attribution"><span data-ua="Межі мапи:">Map boundaries:</span> <a href="https://www.gis.huri.harvard.edu/media-gallery/detail/1382388/1085905" target="_blank" rel="noopener noreferrer">Harvard MAPA</a><span data-ua=", за історичною адміністративною мапою від 25 жовтня 1932 року. Дані про втрати:">, using a historical administrative map dated 25 October 1932. Loss figures:</span> <a href="https://www.gis.huri.harvard.edu/publications/regional-variations-1932%E2%80%9334-famine-losses-ukraine" target="_blank" rel="noopener noreferrer">Wolowyna et al. (2016)</a>.</p>
+        </div>
+      </section>
+
+      <!-- IV. Oral histories -->
+      <section class="section stories-section" id="stories" aria-labelledby="stories-title">
+        <div class="section-inner">
+          <div class="section-intro reveal">
+            <div class="section-marker" aria-hidden="true"><span class="section-numeral">IV</span></div>
+            <div class="section-heading">
+              <p class="section-name" data-ua="Усні свідчення">Oral histories</p>
+              <h2 id="stories-title" data-ua="Історії з життя.">Stories from life.</h2>
+              <p class="section-description" data-ua="Свідчення людей, які пережили Голодомор, записані Національним музеєм Голодомору-геноциду. До кожної цитати додано людину, місце, дату та джерело.">Testimony from people who survived the Holodomor, recorded by the National Museum of the Holodomor-Genocide. Each quotation stays connected to its person, place, date and source.</p>
+            </div>
+          </div>
+          <div class="human-cost reveal">
+            <h3 data-ua="Людська ціна">The human cost</h3>
+            <div class="human-cost-grid">
+              <div>
+                <p class="aside-label" data-ua="Що люди їли, щоб вижити?">What did people eat to survive?</p>
+                <p data-ua="Коли зерно відібрали або воно закінчилося, люди їли листя кропиви, щавель, лободу, терті жолуді й кору, качани без зерна, картопляне лушпиння, солому та цвіт акації (Національний музей Голодомору-геноциду).">With their grain confiscated or gone, people ate nettle leaves, sorrel, orach, grated acorns and bark, corncobs without grain, potato peelings, straw and acacia blossom (National Museum of the Holodomor-Genocide).</p>
+              </div>
+              <div>
+                <p class="aside-label" data-ua="Крайні наслідки голоду">Extreme consequences of starvation</p>
+                <p data-ua="МВС України передало Музею Голодомору копії 1 022 кримінальних справ 1932–1933 років, серед яких є задокументовані випадки канібалізму. Це крайній наслідок голоду й відчаю, а не звичайна поведінка (МВС України).">Ukraine’s Ministry of Internal Affairs transferred copies of 1,022 criminal case files from 1932–1933 to the Holodomor Museum, including documented cases of cannibalism. These were an extreme result of starvation and desperation, not ordinary behaviour (Ministry of Internal Affairs of Ukraine).</p>
+              </div>
+            </div>
+          </div>
+          <div class="story-browser reveal">
+            <article class="story-card" aria-live="polite" aria-atomic="true">
+              <div class="story-card-heading"><p class="detail-eyebrow" id="story-slot">Story 01</p><p class="story-position" id="story-position" aria-live="polite">01 / 03</p></div>
+              <h3 id="story-heading">Story title</h3>
+              <blockquote id="story-excerpt">Sourced oral accounts will appear here as they are added to the collection.</blockquote>
+              <div class="story-nav-row">
+                <button class="story-arrow" id="story-previous" type="button" aria-label="Previous story" data-ua-label="Попередня історія">←</button>
+                <span class="story-nav-hint" data-ua="Переглядайте історії">Browse the stories</span>
+                <button class="story-arrow" id="story-next" type="button" aria-label="Next story" data-ua-label="Наступна історія">→</button>
+              </div>
+            </article>
+            <aside class="story-details" aria-label="Story details" data-ua-label="Деталі історії">
+              <p class="detail-eyebrow" data-ua="Про цю людину">About this person</p>
+              <dl class="story-metadata">
+                <div><dt data-ua="Людина">Person</dt><dd id="story-person">—</dd></div>
+                <div><dt data-ua="Вік">Age</dt><dd id="story-age">—</dd></div>
+                <div><dt data-ua="Звідки">From</dt><dd id="story-origin">—</dd></div>
+                <div><dt data-ua="Записано">Written</dt><dd id="story-date">—</dd></div>
+                <div><dt data-ua="Джерело">Source</dt><dd id="story-source">—</dd></div>
+              </dl>
+              <a id="story-source-link" class="inline-link story-source" href="#stories" hidden><span data-ua="Відкрити джерело">Open source</span> <span aria-hidden="true">↗</span></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- V. Biology and history -->
+      <section class="section epigenetics-section" id="epigenetics" aria-labelledby="epigenetics-title">
+        <div class="section-inner">
+          <div class="section-intro reveal">
+            <div class="section-marker" aria-hidden="true"><span class="section-numeral">V</span></div>
+            <div class="section-heading">
+              <p class="section-name" data-ua="Біологія та історія">Biology and history</p>
+              <h2 id="epigenetics-title" data-ua="Епігенетика впродовж життя.">Epigenetics across a lifetime.</h2>
+              <p class="section-description" data-ua="Дізнайтеся, як життєвий досвід може бути пов’язаний з активністю генів і що дослідники можуть сказати про наступні покоління.">Explore how experiences can relate to gene activity, and what researchers can and cannot conclude about later generations.</p>
+            </div>
+          </div>
+          <div class="epigenetics-layout reveal">
+            <div class="epigenetics-tabs" id="epigenetics-tabs" role="tablist" aria-label="Epigenetics topics" data-ua-label="Теми епігенетики"></div>
+            <article class="epigenetics-panel" id="epigenetics-panel" role="tabpanel" tabindex="0" aria-live="polite">
+              <p class="detail-eyebrow" data-ua="Обережний вступ">A careful introduction</p>
+              <h3 id="epigenetics-heading">What epigenetics describes</h3>
+              <div id="epigenetics-copy"></div>
+              <div class="epigenetics-sources" id="epigenetics-sources" aria-label="Research sources" data-ua-label="Наукові джерела"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- VI. Sources and method -->
+      <section class="section sources-section" id="sources" aria-labelledby="sources-title">
+        <div class="section-inner sources-inner">
+          <div class="section-intro reveal">
+            <div class="section-marker" aria-hidden="true"><span class="section-numeral">VI</span></div>
+            <div class="section-heading">
+              <p class="section-name" data-ua="Джерела та метод">Sources and method</p>
+              <h2 id="sources-title" data-ua="Спершу — свідчення.">Evidence first.</h2>
+            </div>
+          </div>
+          <div class="sources-grid reveal">
+            <div class="sources-copy">
+              <p data-ua="Межі на мапі взято з історичних даних про кордони, а регіональні показники — з одного рецензованого демографічного дослідження прямих втрат 1932–1934 років.">The map is drawn from historical boundary data, and its regional figures come from one peer-reviewed demographic study of excess deaths in 1932–1934.</p>
+              <p data-ua="Оцінки різняться: демографи називають близько 3,9 мільйона прямих втрат, а Національний музей Голодомору-геноциду — щонайменше 4 мільйони. Історики й правники досі обговорюють питання наміру, хоча Україна та понад 30 інших держав визнали Голодомор геноцидом.">Estimates differ: demographers give about 3.9 million excess deaths, while the National Museum of the Holodomor-Genocide gives at least 4 million. Historians and legal scholars still discuss questions of intent, although Ukraine and more than 30 other countries have recognised the Holodomor as genocide.</p>
+              <p data-ua="Деякі фотографії, які в мережі підписують як Голодомор, насправді зроблені під час голоду 1921 року або були змінені. Фото на початку сторінки зробив Александр Вінербергер у 1933 році, його походження задокументоване.">Some photographs labelled “Holodomor” online actually show the 1921 famine or have been altered. The photograph at the top of this page was taken by Alexander Wienerberger in 1933, and its origin is documented.</p>
+              <p class="aside-label" data-ua="Чому ми маємо пам’ятати?">Why must we remember?</p>
+              <p data-ua="Пам’ять про Голодомор вшановує мільйони жертв і зберігає правду, яку радянська влада десятиліттями заперечувала й приховувала. Ми пам’ятаємо, щоб вшанувати загиблих, захистити історичну правду, зберегти українську ідентичність і пам’ять та вчасно розпізнавати ознаки майбутніх злочинів (HREC; Українсько-єврейська зустріч).">Remembering the Holodomor honours the millions of victims and protects the truth, which the Soviet government denied and concealed for decades. We remember to honour the victims, to protect historical truth, to keep Ukrainian identity and memory alive, and to recognise the warning signs of future atrocities (HREC; Ukrainian Jewish Encounter).</p>
+              <p data-ua="Старіші оцінки бувають вищими: наприклад, у виставці Бібліотеки Конгресу 1992 року йдеться про 6–7 мільйонів загиблих.">Older estimates can be higher: the Library of Congress’s 1992 exhibition, for example, gives six to seven million deaths.</p>
+            </div>
+            <ol class="source-links">
+              <li class="source-group" data-ua="Архіви та документи">Archives and documents</li>
+              <li><a href="https://www.gis.huri.harvard.edu/media-gallery/detail/1382388/1085905" target="_blank" rel="noopener noreferrer"><span data-ua="Harvard MAPA">Harvard MAPA</span><span data-ua="Межі мапи Української РСР, 25 жовтня 1932 року">Map boundaries of the Ukrainian SSR, 25 October 1932</span></a></li>
+              <li><a href="https://www.loc.gov/exhibits/archives/intn.html" target="_blank" rel="noopener noreferrer"><span data-ua="Бібліотека Конгресу США">Library of Congress</span><span data-ua="Виставка радянських архівних документів: голод в Україні">Exhibition of Soviet archival documents: the Ukrainian famine</span></a></li>
+              <li><a href="https://mvs.gov.ua/en/golodomor-1932-1933" target="_blank" rel="noopener noreferrer"><span data-ua="Міністерство внутрішніх справ України">Ministry of Internal Affairs of Ukraine</span><span data-ua="1 022 кримінальні справи 1932–1933 років">1,022 criminal case files from 1932–1933</span></a></li>
+              <li><a href="https://www.garethjones.org/overview/overview1933.htm" target="_blank" rel="noopener noreferrer"><span data-ua="Ґарет Джонс">Gareth Jones</span><span data-ua="Репортажі про голод, 1933">Reports on the famine, 1933</span></a></li>
+              <li><a href="https://commons.wikimedia.org/wiki/File:Abb._10._Der_Hunger_treibt_die_Bauern_auf_der_Wanderung.jpg" target="_blank" rel="noopener noreferrer"><span data-ua="Александр Вінербергер">Alexander Wienerberger</span><span data-ua="Фото, 1933, Wikimedia Commons">Photograph, 1933, via Wikimedia Commons</span></a></li>
+              <li class="source-group" data-ua="Музеї та довідкові джерела">Museums and reference</li>
+              <li><a href="https://holodomormuseum.org.ua/en/the-history-of-the-holodomor/" target="_blank" rel="noopener noreferrer"><span data-ua="Національний музей Голодомору-геноциду">National Museum of the Holodomor-Genocide</span><span data-ua="Історія Голодомору, свідчення очевидців і визнання у світі">History of the Holodomor, witness testimonies, and recognition worldwide</span></a></li>
+              <li><a href="https://www.ualberta.ca/en/canadian-institute-of-ukrainian-studies/publications-and-resources/holodomor-learning-resources.html" target="_blank" rel="noopener noreferrer"><span data-ua="Консорціум з дослідження та освіти про Голодомор (HREC)">Holodomor Research and Education Consortium (HREC)</span><span data-ua="Навчальні матеріали про Голодомор">Holodomor learning resources</span></a></li>
+              <li><a href="https://ukrainianjewishencounter.org/en/holodomor-basic-facts/" target="_blank" rel="noopener noreferrer"><span data-ua="Українсько-єврейська зустріч">Ukrainian Jewish Encounter</span><span data-ua="Основні факти про Голодомор">Holodomor basic facts</span></a></li>
+              <li><a href="https://www.dictionary.com/browse/holodomor" target="_blank" rel="noopener noreferrer"><span data-ua="Dictionary.com">Dictionary.com</span><span data-ua="Походження слова «Голодомор»">Origin of the word “Holodomor”</span></a></li>
+              <li class="source-group" data-ua="Дослідження">Research</li>
+              <li><a href="https://www.gis.huri.harvard.edu/publications/regional-variations-1932%E2%80%9334-famine-losses-ukraine" target="_blank" rel="noopener noreferrer"><span data-ua="Воловина та ін. (2016)">Wolowyna et al. (2016)</span><span data-ua="Regional variations of 1932–34 famine losses in Ukraine. Canadian Studies in Population 43(3–4)">Regional variations of 1932–34 famine losses in Ukraine. Canadian Studies in Population 43(3–4)</span></a></li>
+              <li><a href="https://www.nber.org/papers/w29089" target="_blank" rel="noopener noreferrer"><span data-ua="Маркевич, Науменко і Цянь (2021)">Markevich, Naumenko and Qian (2021)</span><span data-ua="The causes of Ukrainian famine mortality, 1932–33. NBER Working Paper 29089">The causes of Ukrainian famine mortality, 1932–33. NBER Working Paper 29089</span></a></li>
+              <li><a href="https://pubmed.ncbi.nlm.nih.gov/26342852/" target="_blank" rel="noopener noreferrer"><span data-ua="Lumey, Халангот і Вайсерман (2015)">Lumey, Khalangot and Vaiserman (2015)</span><span data-ua="Type 2 diabetes and prenatal exposure to the Ukraine famine of 1932–33. Lancet Diabetes & Endocrinology 3(10)">Type 2 diabetes and prenatal exposure to the Ukraine famine of 1932–33. Lancet Diabetes & Endocrinology 3(10)</span></a></li>
+              <li><a href="https://ideas.repec.org/a/eee/socmed/v134y2015icp87-94.html" target="_blank" rel="noopener noreferrer"><span data-ua="Безо і Маджі (2015)">Bezo and Maggi (2015)</span><span data-ua="Living in “survival mode”: intergenerational transmission of trauma from the Holodomor. Social Science & Medicine 134">Living in “survival mode”: intergenerational transmission of trauma from the Holodomor. Social Science & Medicine 134</span></a></li>
+              <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2579375/" target="_blank" rel="noopener noreferrer"><span data-ua="Heijmans та ін. (2008)">Heijmans et al. (2008)</span><span data-ua="Persistent epigenetic differences associated with prenatal exposure to famine in humans. PNAS 105(44)">Persistent epigenetic differences associated with prenatal exposure to famine in humans. PNAS 105(44)</span></a></li>
+              <li><a href="https://pubmed.ncbi.nlm.nih.gov/23346894/" target="_blank" rel="noopener noreferrer"><span data-ua="Veenendaal та ін. (2013)">Veenendaal et al. (2013)</span><span data-ua="Transgenerational effects of prenatal exposure to the 1944–45 Dutch famine. BJOG">Transgenerational effects of prenatal exposure to the 1944–45 Dutch famine. BJOG</span></a></li>
+              <li class="source-group" data-ua="Книги">Books</li>
+              <li><div class="source-entry"><span data-ua="Конквест, Р. (1986)">Conquest, R. (1986)</span><span>The Harvest of Sorrow: Soviet Collectivization and the Terror-Famine. Oxford University Press.</span></div></li>
+              <li><div class="source-entry"><span data-ua="Епплбаум, Е. (2017)">Applebaum, A. (2017)</span><span>Red Famine: Stalin’s War on Ukraine. Doubleday.</span></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-inner footer-inner">
+        <a class="wordmark" href="#top" aria-label="Holodomor, back to top" data-ua-label="Голодомор, на початок"><img src="assets/holodomor-mark-new.png" alt="" /></a>
+        <p data-ua="Дослідження в процесі розробки.">A developing academic study.</p>
+        <a href="#top" data-ua="На початок ↑">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
